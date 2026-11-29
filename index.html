@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Library circulation desk</title><link rel="stylesheet" href="/desk.css">
+  <script src="/desk.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">▥</span><span id="name">Library</span></div>
+  <nav aria-label="Library tools"><span class="local">LOCAL DESK</span><button id="settings">Library settings</button><a href="/guide" target="_blank" rel="noopener">Guide</a></nav>
+</header>
+<main>
+  <div class="hero"><div><div class="eyebrow">Library overview</div><h1>Circulation desk</h1></div>
+    <div class="toolbar"><button class="action" id="openPlanner">Class Set Planner</button><button class="action" id="import">Import CSV</button><button class="primary" id="add">+ Add book</button></div>
+  </div>
+  <section class="stats" aria-label="Library status">
+    <div class="stat"><b>–</b><span>Total copies</span></div><div class="stat"><b>–</b><span>Available</span></div><div class="stat"><b>–</b><span>On loan</span></div>
+  </section>
+  <div class="layout">
+    <aside><h3>Categories</h3><div id="categories"></div></aside>
+    <section><div class="head"><h2>Book catalog</h2><span id="count"></span></div>
+      <div class="filters"><input type="search" id="search" aria-label="Search catalog" placeholder="Search title, author, shelf or copy ID">
+        <select id="status" aria-label="Availability"><option value="">All statuses</option><option value="1">Available</option><option value="0">On loan</option></select>
+      </div>
+      <div id="message" class="message" role="status"></div><div id="rows"></div>
+      <div class="pager"><button class="action" id="prev">Previous</button><span id="page"></span><button class="action" id="next">Next</button></div>
+    </section>
+  </div>
+</main>
+<dialog id="addDialog" aria-labelledby="addHeading"><form>
+  <h2 id="addHeading">Add a book</h2><label>Book title<input name="title" maxlength="500" required></label>
+  <label>Author<input name="author" maxlength="300" required></label><label>Category<input name="category" list="choices" maxlength="160" required></label>
+  <datalist id="choices"></datalist><label>Shelf or branch (optional)<input name="shelf" maxlength="100"></label>
+  <p role="alert"></p><div class="buttons"><button type="button" class="action cancel">Cancel</button><button class="primary">Add copy</button></div>
+</form></dialog>
+<dialog id="issueDialog" aria-labelledby="issueHeading"><form>
+  <h2 id="issueHeading">Issue a book</h2><p id="issueTitle"></p><label>Borrower reference (optional)<input name="borrower" maxlength="80" placeholder="Member or card number"></label>
+  <label>Due date (optional)<input type="date" name="due"></label><p role="alert"></p>
+  <div class="buttons"><button type="button" class="action cancel">Cancel</button><button class="primary">Confirm issue</button></div>
+</form></dialog>
+<dialog id="nameDialog" aria-labelledby="nameHeading"><form>
+  <h2 id="nameHeading">Library settings</h2><label>Library name<input name="name" required maxlength="80"></label><p role="alert"></p>
+  <div class="buttons"><button type="button" class="action cancel">Cancel</button><button class="primary">Save name</button></div>
+</form></dialog>
+<dialog id="csvDialog" aria-labelledby="csvHeading"><form>
+  <h2 id="csvHeading">Import books</h2><p>Use one row per copy. Include the headers <b>title, author, category</b> and optionally <b>shelf</b>.</p>
+  <p>Each import adds new copies, including repeats from an earlier import.</p><label>UTF-8 CSV file<input required name="file" type="file" accept=".csv,text/csv"></label><p role="alert"></p>
+  <div class="buttons"><button type="button" class="action cancel">Cancel</button><button class="primary">Import copies</button></div>
+</form></dialog>
+<dialog id="planner" aria-labelledby="plannerTitle">
+  <div class="head"><h2 id="plannerTitle">Class Set Planner</h2><button id="closePlanner" class="action">Close</button></div>
+  <p>Build a reading list with one copy of each title per reader.</p>
+  <div class="planInputs">
+    <label>Readers<input type="number" min="1" max="100000" value="10" step="1" id="readers"></label>
+    <label>Find a title or author<input type="search" id="planSearch" placeholder="Search the catalog"></label>
+  </div>
+  <div id="titleMatches"></div>
+  <p class="notice" id="planTime" role="status"></p>
+  <p id="setSummary" role="status"></p>
+  <div id="planRows"></div>
+  <div class="buttons"><button id="checkStock" class="action">Refresh stock</button></div>
+</dialog>
+</body></html>
